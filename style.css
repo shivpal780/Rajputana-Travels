@@ -1,0 +1,306 @@
+html{
+    scroll-behavior:smooth;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:0;
+    overflow-x:hidden;
+}
+header{
+    background:#800000;
+     margin:0;
+    padding:20px 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:30px;
+    font-weight:bold;
+     color:white;
+}
+
+.logo img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+nav a{
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:gold;
+}
+
+.hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    padding:0 !important;
+}
+
+.slider{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+}
+
+.slide{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* Jaipur */
+.slide:nth-child(1){
+    background-image:url('https://static.vecteezy.com/system/resources/previews/002/856/313/large_2x/hawa-mahal-on-evening-jaipur-rajasthan-india-photo.jpg');
+}
+
+/* Jodhpur */
+.slide:nth-child(2){
+    background-image:url('https://d27k8xmh3cuzik.cloudfront.net/wp-content/uploads/2014/11/Mehrangarh-Fort.jpg');
+}
+
+/* Udaipur */
+.slide:nth-child(3){
+    background-image:url('https://travelogyindia.b-cdn.net/blog/wp-content/uploads/2019/05/City-Palace-Udaipur.jpg');
+}
+
+/* Jaisalmer */
+.slide:nth-child(4){
+    background-image:url('https://res.cloudinary.com/kmadmin/image/upload/v1725880851/kiomoi/jaislamer_fort_images_4092.jpg');
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:1;
+}
+
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:2;
+    text-align:center;
+    color:white;
+    width:100%;
+}
+
+.hero-content h1{
+    font-size:65px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    font-size:24px;
+    margin-bottom:20px;
+}
+
+.hero-content button{
+    padding:15px 30px;
+    border:none;
+    border-radius:5px;
+    background:gold;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.hero-content button:hover{
+    background:orange;
+}
+
+button{
+    padding:12px 25px;
+    margin-top:20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:gold;
+    font-size:18px;
+}
+button:hover{
+    background:orange;
+}
+
+nav a:hover{
+    color:gold;
+}
+
+section{
+    padding:70px 50px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:250px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:10px;
+    display:block;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+select{
+    padding:12px;
+}
+
+#booking{
+    background:white;
+}
+
+input,
+textarea{
+    padding:12px;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer h3{
+    color:gold;
+    margin-bottom:15px;
+}
+
+footer p{
+    margin:8px 0;
+}
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:green;
+    color:white;
+    padding:15px 20px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+#about{
+    text-align:center;
+    background:white;
+}
+
+#topBtn{
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    padding:10px 15px;
+    border:none;
+    border-radius:50%;
+    background:#800000;
+    color:white;
+    cursor:pointer;
+}
+
+#loader{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    font-size:30px;
+}
+
+#loader h2{
+    color:gold;
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+}
+
+.hero h1{
+font-size:35px;
+}
+
+}
