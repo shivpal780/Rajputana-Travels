@@ -1,0 +1,238 @@
+<button onclick="logout()">Logout</button>
+
+if (!sessionStorage.getItem("login")) {
+    window.location.href = "login.html";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        /* TOP BAR */
+        .navbar {
+            background: #111;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar button {
+            padding: 8px 15px;
+            border: none;
+            background: red;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* STATS CARD */
+        .stats {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            flex: 1;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* SEARCH */
+        .search-box {
+            padding: 0 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        /* TABLE */
+        .container {
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 2px;
+            cursor: pointer;
+        }
+
+        .delete {
+            background: red;
+            color: white;
+            border: none;
+        }
+
+        .edit {
+            background: orange;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Admin Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+    <h3>Inquiry Chart</h3>
+    <canvas id="myChart"></canvas>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="card">
+        Total Inquiries: <span id="total"></span>
+    </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search by name..." onkeyup="filterData()">
+</div>
+
+<!-- TABLE -->
+<div class="container">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableData"></tbody>
+    </table>
+</div>
+
+<script>
+
+let allData = [];
+
+async function loadData() {
+
+    document.getElementById("total").innerText = data.length;
+
+new Chart(document.getElementById("myChart"), {
+    type: "bar",
+    data: {
+        labels: ["Total Inquiries"],
+        datasets: [{
+            label: "Inquiries",
+            data: [data.length],
+            backgroundColor: "blue"
+        }]
+    }
+});
+
+    const res = await fetch("http://localhost:3000/admin", {
+        headers: {
+            "Authorization": localStorage.getItem("token")
+        }
+    });
+
+    allData = await res.json();
+
+    document.getElementById("total").innerText = allData.length;
+
+    renderTable(allData);
+}
+
+function renderTable(data) {
+
+    let rows = "";
+
+    data.forEach(item => {
+        rows += `
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.email}</td>
+            <td>${item.phone}</td>
+            <td>${item.message}</td>
+            <td>${new Date(item.createdAt).toLocaleString()}</td>
+
+            <td>
+                <button class="delete" onclick="deleteInquiry('${item._id}')">Delete</button>
+                <button class="edit" onclick="editInquiry('${item._id}', '${item.name}', '${item.email}', '${item.phone}', '${item.message}')">Edit</button>
+            </td>
+        </tr>
+        `;
+    });
+
+    document.getElementById("tableData").innerHTML = rows;
+}
+
+function filterData() {
+
+    let value = document.getElementById("search").value.toLowerCase();
+
+    let filtered = allData.filter(item =>
+        item.name.toLowerCase().includes(value)
+    );
+
+    renderTable(filtered);
+}
+
+async function deleteInquiry(id) {
+
+    await fetch(`http://localhost:3000/delete/${id}`, {
+        method: "DELETE"
+    });
+
+    loadData();
+}
+
+function logout() {
+    localStorage.removeItem("token");
+    window.location.href = "login.html";
+}
+
+loadData();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>
